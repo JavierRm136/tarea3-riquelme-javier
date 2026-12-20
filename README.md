@@ -42,4 +42,19 @@ curl -X POST http://localhost:8080/api/prestamos/validar \
 ```
 
 ## Informe SonarQube
-*(Se completará al ejecutar el análisis inicial y el análisis final tras las mejoras en la rama `feature/SonarQube`)*
+
+### Métricas antes y después de las mejoras
+
+| Métrica | Antes | Después |
+| --- | --- | --- |
+| Bugs | 0 | 0 |
+| Vulnerabilidades | 0 | 0 |
+| Cobertura | 93.8% | 93.8% |
+| Code Smells | 2 | 0 |
+
+### Detalle de mejoras realizadas en `feature/SonarQube`
+
+| Commit | Problema reportado por SonarQube | Cambio realizado |
+| --- | --- | --- |
+| a302509 | Literal `"fecha_devolucion"` duplicado 3 veces en `PrestamoValidator` (`java:S1192`) | Se definieron constantes estáticas para los nombres de campo y el mensaje repetido de formato de fecha |
+| 3f53ac6 | 13 pruebas unitarias similares repetitivas en `PrestamoValidatorTest` (`java:S5976`) | Se consolidaron las pruebas unitarias repetitivas en pruebas parametrizadas con `@ParameterizedTest` y `@MethodSource` |
